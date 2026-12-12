@@ -1,0 +1,29 @@
+{{#if termo}}
+  <h2 class="mb-4">Resultados para "{{termo}}"</h2>
+{{/if}}
+
+{{#if equipamentos}}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {{#each equipamentos}}
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{this.nome}}</h5>
+            <p class="card-text mb-1">Categoria: {{this.categoria}}</p>
+            <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
+          </div>
+          <div class="card-footer text-end">
+            <a href="/equipamento/detalhes/{{this.id}}" class="btn btn-link btn-sm text-dark text-decoration-none">
+              <i class="bi bi-info-circle"></i> Detalhes
+            </a>
+            <a href="/reserva/cria/{{this.id}}" class="btn btn-success btn-sm">
+              <i class="bi bi-calendar-plus"></i> Reservar
+            </a>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <p class="fs-5 fst-italic">{{mensagem}}</p>
+{{/if}}

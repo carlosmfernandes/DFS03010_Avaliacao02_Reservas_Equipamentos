@@ -1,0 +1,62 @@
+<h2 class="mb-4">{{titulo_pagina}}</h2>
+
+{{#if reservas}}
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Data da reserva</th>
+        <th>Participante</th>
+        <th>Espaço</th>
+        <th>Equipamento</th>
+        <th>Data de uso</th>
+        <th>Período</th>
+        <th>Quantidade</th>
+        <th>Status</th>
+        <th>Última atualização</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each reservas}}
+        <tr>
+          <td>{{this.criada_em}}</td>
+          <td>{{this.participante}}</td>
+          <td>{{this.espaco}}</td>
+          <td>{{this.equipamento}}</td>
+          <td>{{this.data_uso}}</td>
+          <td>{{this.periodo}}</td>
+          <td>{{this.quantidade}}</td>
+          <td>{{this.status}}</td>
+          <td>{{this.atualizada_em}}</td>
+          <td>
+            <a href="/reserva/pendente/{{this.id}}" class="btn btn-warning btn-sm mb-1"><i class="bi bi-hourglass-split"></i> Pendente</a>
+            <a href="/reserva/confirma/{{this.id}}" class="btn btn-success btn-sm mb-1"><i class="bi bi-check-circle"></i> Confirmar</a>
+            <a href="/reserva/cancela/{{this.id}}" class="btn btn-danger btn-sm mb-1"><i class="bi bi-x-circle"></i> Cancelar</a>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Não há reservas cadastradas.</p>
+{{/if}}
+
+<h3 class="mt-4 mb-3">Reservas por Espaço</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Espaço</th>
+      <th>Quantidade de reservas</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each reservas_por_espaco}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.quantidade}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> Voltar</a>
